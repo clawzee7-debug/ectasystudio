@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ectasy Studio — Discord Bot & Automation Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #06060b;
+      --bg-surface: #0e0d16;
+      --bg-card: rgba(18, 16, 28, 0.78);
+      --violet: #7c3aed;
+      --violet-bright: #a78bfa;
+      --violet-glow: rgba(124, 58, 237, 0.35);
+      --gold: #d4af37;
+      --border-hairline: rgba(167, 139, 250, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #f3f2f8;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    /* Luxury tactile forged-carbon + brushed titanium + ambient obsidian-violet background */
+    .carbon-bg {
+      background-color: #050509;
+      background-image:
+        radial-gradient(ellipse 72% 48% at 82% 8%, rgba(124, 58, 237, 0.22), transparent 64%),
+        radial-gradient(ellipse 58% 45% at 14% 86%, rgba(91, 33, 182, 0.16), transparent 66%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.024) 0px, rgba(255,255,255,0.024) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(-45deg, rgba(167,139,250,0.022) 0px, rgba(167,139,250,0.022) 2px, transparent 2px, transparent 6px);
+    }
+
+    /* Fine matte film-grain texture overlay (tactile, ultra-clean) */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Luxury brushed-carbon glass card with metallic bevel & animated sheen */
+    .obsidian-card {
+      position: relative;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(135deg, rgba(167,139,250,0.028) 0px, rgba(167,139,250,0.028) 1px, transparent 1px, transparent 7px),
+        linear-gradient(155deg, rgba(24, 20, 38, 0.90) 0%, rgba(10, 9, 17, 0.95) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 12px 35px -18px rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+
+    .obsidian-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 20%, rgba(167, 139, 250, 0.08) 48%, rgba(255,255,255,0.06) 50%, transparent 78%);
+      transform: translateX(-120%);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    button, a, select, input, textarea {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .obsidian-card:hover {
+        transform: translate3d(0, -3px, 0);
+        border-color: rgba(167, 139, 250, 0.48);
+        box-shadow: 0 20px 50px -15px rgba(124, 58, 237, 0.32), inset 0 1px 0 rgba(255,255,255,0.09);
+      }
+      .obsidian-card:hover::before {
+        transform: translateX(120%);
+      }
+      .gold-card:hover {
+        border-color: rgba(232, 196, 92, 0.72);
+        box-shadow: 0 20px 50px -15px rgba(212, 175, 55, 0.25), inset 0 1px 0 rgba(255, 236, 170, 0.14);
+      }
+    }
+
+    /* Collector Gold accent card */
+    .gold-card {
+      background: linear-gradient(155deg, rgba(28, 22, 14, 0.9) 0%, rgba(12, 10, 8, 0.96) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+    }
+
+    /* Sasuke hero mask blend */
+    .sasuke-hero-img {
+      mask-image: radial-gradient(ellipse 80% 85% at 62% 45%, #000 35%, transparent 96%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 85% at 62% 45%, #000 35%, transparent 96%);
+    }
+    .sasuke-eyes-strip {
+      mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    }
+
+    /* Silky GPU-composited transitions (zero flicker, zero jitter) */
+    .view-panel {
+      animation: panelReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: opacity, transform;
+    }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translate3d(0, 8px, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .embed-swap {
+      animation: embedFade 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: opacity, transform;
+    }
+    @keyframes embedFade {
+      from { opacity: 0; transform: translate3d(0, 6px, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Smooth tactile button press & ripple (no jitter) */
+    .btn-luxury {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+      will-change: transform;
+    }
+    .btn-luxury:active {
+      transform: scale3d(0.975, 0.975, 1);
+    }
+    .ripple-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.32);
+      transform: scale(0);
+      animation: rippleAnim 0.55s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* Animated subtle violet sheen bar */
+    .sheen-line {
+      background: linear-gradient(90deg, transparent, #a78bfa, #f5d0fe, #7c3aed, transparent);
+      background-size: 200% 100%;
+      animation: sheenSlide 4s linear infinite;
+    }
+    @keyframes sheenSlide {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Authentic Discord UI Simulator */
+    .discord-window {
+      background: #1e1f22;
+      border: 1px solid rgba(167, 139, 250, 0.24);
+      box-shadow: 0 28px 70px -20px rgba(0, 0, 0, 0.85), 0 0 40px -15px rgba(124, 58, 237, 0.25);
+    }
+    .discord-chat { background: #313338; }
+    .discord-embed {
+      background: #2b2d31;
+      border-left: 4px solid #7c3aed;
+      border-radius: 6px;
+    }
+    .discord-embed.gold-border { border-left-color: #d4af37; }
+    .discord-embed.crimson-border { border-left-color: #dc2626; }
+    .discord-btn {
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .discord-btn:active { transform: scale(0.97); }
+
+    /* Modal backdrop transition */
+    .modal-backdrop {
+      animation: fadeBg 0.24s ease forwards;
+    }
+    @keyframes fadeBg {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-box {
+      animation: modalPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Top violet scroll progress bar (GPU scaleX, 60fps) */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 60;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #7c3aed, #c084fc, #f0abfc);
+      box-shadow: 0 0 12px rgba(167, 139, 250, 0.75);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Progressive scroll reveal: visible by default; only animates smoothly when JS enables .sr-enabled */
+    .reveal-up {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .sr-enabled .reveal-up:not(.is-inview) {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+    }
+    .sr-enabled .reveal-up.is-inview {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Staggered card entrance */
+    .stagger-item {
+      animation: staggerIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--i, 0) * 45ms);
+      will-change: opacity, transform;
+    }
+    @keyframes staggerIn {
+      from { opacity: 0; transform: translate3d(0, 12px, 0) scale3d(0.985, 0.985, 1); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+    }
+
+    /* Smooth modal open/close transitions */
+    .modal-shell {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-shell.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-shell .modal-panel {
+      transform: translate3d(0, 14px, 0) scale3d(0.97, 0.97, 1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .modal-shell.open .modal-panel {
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+
+    /* Smooth tactile press for custom feature cards */
+    .feat-card-btn {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      will-change: transform;
+    }
+    .feat-card-btn:active {
+      transform: scale3d(0.98, 0.98, 1);
+    }
+
+    /* Floating scroll-to-top button */
+    #back-to-top {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.9);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+    #back-to-top.show {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Ambient floating particle canvas */
+    #ember-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #07070c; }
+    ::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.45); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(167, 139, 250, 0.75); }
+  </style>
+</head>
+<body class="carbon-bg min-h-screen relative selection:bg-violet-600/40 selection:text-white">
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <canvas id="ember-canvas"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- STICKY NAVIGATION -->
+  <header class="sticky top-0 z-40 border-b border-violet-500/15 bg-[#06060b]/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button type="button" data-nav="home" class="flex items-center gap-2.5 group text-left">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-purple-950 border border-violet-400/40 flex items-center justify-center shadow-lg shadow-violet-900/40 group-hover:scale-105 transition-transform">
+          <span class="font-black text-xs tracking-wider text-white">EC</span>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm font-extrabold tracking-[0.18em] text-white">ECTASY</div>
+          <div class="text-[10px] tracking-[0.22em] text-violet-300/75 uppercase">Bot &amp; Dev Studio</div>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 p-1 rounded-full bg-white/[0.03] border border-violet-500/15">
+        <button type="button" data-nav="home" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-white bg-violet-600/80 shadow-md shadow-violet-900/40">Beranda</button>
+        <button type="button" data-nav="portfolio" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-zinc-400 hover:text-white">Portofolio</button>
+        <button type="button" data-nav="embeds" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-zinc-400 hover:text-white">Live Embed</button>
+        <button type="button" data-nav="features" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-zinc-400 hover:text-white">Fitur Custom</button>
+        <button type="button" data-nav="pricing" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-zinc-400 hover:text-white">Paket Jasa</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="open-order-nav" class="btn-luxury px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-violet-600 to-purple-700 hover:from-violet-500 hover:to-purple-600 text-white border border-violet-400/35 shadow-lg shadow-violet-900/50 flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Order Jasa</span>
+        </button>
+        <button type="button" id="mobile-menu-btn" aria-label="Buka menu" class="md:hidden p-2 rounded-lg border border-violet-500/20 text-zinc-300 hover:text-white hover:bg-violet-500/10">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-violet-500/15 bg-[#090811]/95 px-4 py-3">
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-nav="home" class="mobile-nav-pill px-3 py-2 rounded-xl text-xs font-semibold text-left bg-violet-600/25 text-white border border-violet-500/40">Beranda</button>
+        <button type="button" data-nav="portfolio" class="mobile-nav-pill px-3 py-2 rounded-xl text-xs font-semibold text-left text-zinc-300 bg-white/[0.02] border border-white/5">Portofolio</button>
+        <button type="button" data-nav="embeds" class="mobile-nav-pill px-3 py-2 rounded-xl text-xs font-semibold text-left text-zinc-300 bg-white/[0.02] border border-white/5">Live Embed</button>
+        <button type="button" data-nav="pricing" class="mobile-nav-pill px-3 py-2 rounded-xl text-xs font-semibold text-left text-zinc-300 bg-white/[0.02] border border-white/5">Paket Jasa</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-24">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="sec-home" class="pt-10 sm:pt-14 pb-12">
+      <div class="obsidian-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+        <!-- Subtle top accent sheen -->
+        <div class="sheen-line absolute top-0 left-0 right-0 h-[2px] opacity-80"></div>
+        <div class="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full border border-violet-400/10 shadow-[0_0_0_28px_rgba(167,139,250,0.03),0_0_0_56px_rgba(167,139,250,0.02)]"></div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 border border-violet-400/30 text-[11px] font-semibold tracking-wider text-violet-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              OPEN COMMISSION • DISCORD BOT &amp; SERVER SETUP
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.07] text-white">
+              Discord Bot <span class="bg-gradient-to-r from-violet-300 via-purple-400 to-fuchsia-300 bg-clip-text text-transparent">Dark-Luxury</span> &amp; Otomatisasi Tanpa Delay.
+            </h1>
+
+            <p class="text-sm sm:text-base text-zinc-300/90 leading-relaxed max-w-xl">
+              Dari <strong class="text-white">Key Store Auto-QRIS &amp; LuaProtect</strong>, <strong class="text-white">Ectasy AI Multimodal</strong> yang bisa baca foto &amp; video error, sampai <strong class="text-white">Katalog Executor</strong> dan <strong class="text-white">Anti-Raid</strong>. Semua dirakit rapi, cepat, dan disesuaikan dengan budget kamu.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" data-nav="embeds" class="btn-luxury px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-violet-600 to-purple-700 hover:from-violet-500 hover:to-purple-600 text-white border border-violet-400/40 shadow-xl shadow-violet-950/60 flex items-center gap-2">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span>Coba Live Embed Simulator</span>
+              </button>
+              <button type="button" data-nav="portfolio" class="btn-luxury px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/[0.04] hover:bg-white/[0.09] text-zinc-100 border border-violet-400/25 flex items-center gap-2">
+                <i data-lucide="layers" class="w-4 h-4 text-violet-300"></i>
+                <span>Lihat Karya &amp; Project</span>
+              </button>
+            </div>
+
+            <!-- Compact Stats Bar -->
+            <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/10 max-w-lg">
+              <div>
+                <div class="text-xl sm:text-2xl font-black text-white">4+</div>
+                <div class="text-[11px] text-zinc-400">Sistem Bot Produksi</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-black text-violet-300">&lt;1s</div>
+                <div class="text-[11px] text-zinc-400">Respon Anti-Delay</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-black text-amber-300">Rp15k</div>
+                <div class="text-[11px] text-zinc-400">Mulai Rp15k • Bisa Nego</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sasuke Visual Showcase Column -->
+          <div class="lg:col-span-5 relative flex flex-col items-center">
+            <div id="sasuke-tilt-wrap" class="relative w-full max-w-md rounded-2xl overflow-hidden border border-violet-400/25 bg-[#07060d] shadow-2xl shadow-violet-950/60 transition-transform duration-300">
+              <img
+                src="data:image/jpeg;base64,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"
+                alt="Sasuke Dark-Luxury Aesthetic"
+                class="w-full h-auto object-cover sasuke-hero-img scale-[1.03]"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#07060d] via-transparent to-violet-950/20 pointer-events-none"></div>
+              <div class="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-black/70 backdrop-blur-md border border-violet-400/25 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[10px] tracking-[0.2em] text-violet-300 font-bold uppercase">Signature Aesthetic</div>
+                  <div class="text-xs font-bold text-white">Obsidian-Violet • Studio Craft</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-violet-600/30 text-violet-200 border border-violet-400/30">Python &amp; Node.js</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Sasuke Eyes Divider Strip -->
+      <div class="mt-8 relative rounded-2xl overflow-hidden border border-violet-500/15 bg-[#08070f] h-24 sm:h-28 flex items-center justify-between px-6 sm:px-10">
+        <img
+          src="data:image/jpeg;base64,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"
+          alt="Sasuke Eyes Silhouette"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-50 sasuke-eyes-strip pointer-events-none"
+        />
+        <div class="relative z-10">
+          <div class="text-[10px] tracking-[0.24em] text-violet-300/80 uppercase font-bold">Ectasy Craftsmanship</div>
+          <div class="text-sm sm:text-base font-bold text-white mt-0.5">Presisi, Cepat, dan Bebas Tampilan Norak.</div>
+        </div>
+        <button type="button" data-nav="pricing" class="relative z-10 btn-luxury hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-white/5 hover:bg-violet-600/30 border border-violet-400/30 text-violet-100">
+          <span>Cek Tier Budget</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO SECTION ==================== -->
+    <section id="sec-portfolio" class="pt-10 pb-12 reveal-up">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-[11px] font-bold tracking-[0.22em] text-violet-400 uppercase">Selected Works</div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Portofolio Bot &amp; Sistem</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-1.5 p-1 rounded-xl bg-white/[0.03] border border-violet-500/15 w-fit">
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white transition-all">Semua</button>
+          <button type="button" data-filter="store" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all">Store &amp; Ticket</button>
+          <button type="button" data-filter="ai" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all">AI Multimodal</button>
+          <button type="button" data-filter="utility" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all">Utility &amp; Security</button>
+        </div>
+      </div>
+
+      <div id="portfolio-grid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ==================== INTERACTIVE LIVE DISCORD EMBED SIMULATOR ==================== -->
+    <section id="sec-embeds" class="pt-10 pb-12 reveal-up">
+      <div class="mb-6">
+        <div class="text-[11px] font-bold tracking-[0.22em] text-violet-400 uppercase">Interactive Preview</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Simulasi Live Embed Discord</h2>
+        <p class="text-sm text-zinc-400 mt-1">Klik tab di bawah dan coba langsung tombol atau dropdown di dalam embed persis seperti di Discord asli.</p>
+      </div>
+
+      <!-- Embed Switcher Pills -->
+      <div class="flex flex-wrap gap-2 mb-5">
+        <button type="button" data-embed-tab="store" class="embed-tab-btn btn-luxury px-4 py-2 rounded-xl text-xs font-bold bg-violet-600 text-white border border-violet-400/40 shadow-lg shadow-violet-950/50 flex items-center gap-1.5">
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+          <span>7Heavenly Live Store</span>
+        </button>
+        <button type="button" data-embed-tab="ai" class="embed-tab-btn btn-luxury px-4 py-2 rounded-xl text-xs font-bold bg-white/[0.04] text-zinc-300 border border-white/10 hover:border-violet-400/40 flex items-center gap-1.5">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+          <span>Ectasy AI Support</span>
+        </button>
+        <button type="button" data-embed-tab="executor" class="embed-tab-btn btn-luxury px-4 py-2 rounded-xl text-xs font-bold bg-white/[0.04] text-zinc-300 border border-white/10 hover:border-violet-400/40 flex items-center gap-1.5">
+          <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+          <span>Executor Hub</span>
+        </button>
+        <button type="button" data-embed-tab="collector" class="embed-tab-btn btn-luxury px-4 py-2 rounded-xl text-xs font-bold bg-white/[0.04] text-zinc-300 border border-white/10 hover:border-amber-400/40 flex items-center gap-1.5">
+          <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span>Collector License &amp; QRIS</span>
+        </button>
+      </div>
+
+      <!-- Discord Mockup Container -->
+      <div class="discord-window rounded-2xl overflow-hidden">
+        <!-- Discord Channel Header -->
+        <div class="px-4 py-3 bg-[#2b2d31] border-b border-black/30 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-zinc-400 font-bold text-base">#</span>
+            <span id="sim-channel-name" class="text-sm font-bold text-white truncate">key-store</span>
+            <span class="hidden sm:inline-block text-xs text-zinc-400 border-l border-zinc-600 pl-2 truncate" id="sim-channel-topic">Panel pembelian otomatis 7Heavenly</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Interactive Live</span>
+          </div>
+        </div>
+
+        <!-- Discord Chat Area -->
+        <div id="sim-chat-area" class="discord-chat p-4 sm:p-6 min-h-[380px]"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CUSTOM FEATURES & REQUEST BUILDER ==================== -->
+    <section id="sec-features" class="pt-10 pb-12 reveal-up">
+      <div class="obsidian-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="sheen-line absolute top-0 left-0 right-0 h-[2px] opacity-70"></div>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="text-[11px] font-bold tracking-[0.22em] text-violet-400 uppercase">Modular &amp; Bebas Request</div>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Fitur Lain yang Bisa Dibikinin</h2>
+            <p class="text-xs sm:text-sm text-zinc-300/90 mt-1.5 max-w-2xl">
+              Selain project di atas, <strong class="text-white">semua fitur di bawah bisa ditambah, digabung, atau di-custom bebas sesuai keinginan dan budget kamu</strong>. Klik fitur yang kamu mau buat langsung masukin ke format order!
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span id="picked-count-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-violet-600/25 text-violet-200 border border-violet-400/35">
+              0 fitur dipilih
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          <button type="button" data-feat-cat="all" class="feat-cat-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-violet-600 text-white transition-all">Semua (18)</button>
+          <button type="button" data-feat-cat="store" class="feat-cat-btn px-3 py-1 rounded-lg text-[11px] font-semibold bg-white/[0.04] text-zinc-400 hover:text-white transition-all">Store &amp; Jualan</button>
+          <button type="button" data-feat-cat="community" class="feat-cat-btn px-3 py-1 rounded-lg text-[11px] font-semibold bg-white/[0.04] text-zinc-400 hover:text-white transition-all">Komunitas &amp; Voice</button>
+          <button type="button" data-feat-cat="ai" class="feat-cat-btn px-3 py-1 rounded-lg text-[11px] font-semibold bg-white/[0.04] text-zinc-400 hover:text-white transition-all">AI &amp; Otomatisasi</button>
+          <button type="button" data-feat-cat="security" class="feat-cat-btn px-3 py-1 rounded-lg text-[11px] font-semibold bg-white/[0.04] text-zinc-400 hover:text-white transition-all">Security &amp; Utility</button>
+        </div>
+
+        <div id="custom-features-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+        <!-- Custom Request Bar -->
+        <div class="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <input id="custom-req-input" type="text" placeholder="Punya ide fitur sendiri di luar daftar? Tulis aja di sini..." class="flex-1 px-4 py-2.5 rounded-xl bg-[#090812] border border-violet-500/25 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-400" />
+          <button type="button" id="apply-custom-req-btn" class="btn-luxury px-5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600 to-purple-700 hover:from-violet-500 hover:to-purple-600 text-white border border-violet-400/40 flex items-center justify-center gap-2 shrink-0">
+            <i data-lucide="wand-2" class="w-4 h-4"></i>
+            <span>Lanjut Order Fitur Ini</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRICING TIERS ==================== -->
+    <section id="sec-pricing" class="pt-10 pb-12 reveal-up">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <div class="text-[11px] font-bold tracking-[0.22em] text-violet-400 uppercase">Harga Ramah Kantong</div>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Paket Jasa Setup &amp; Custom Bot</h2>
+        <p class="text-sm text-zinc-400 mt-1.5">Harga starter bersahabat — fitur selalu bisa ditambah atau disesuaikan lagi sama budget kamu.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <!-- Basic Tier -->
+        <div class="obsidian-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold tracking-widest text-zinc-400 uppercase">Basic</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/5 text-zinc-300 border border-white/10">Paling Hemat</span>
+            </div>
+            <div class="text-3xl font-black text-white">Rp15.000</div>
+            <div class="text-xs text-zinc-400 mt-1">Cocok buat server komunitas baru &amp; fitur ringan</div>
+            <div class="h-px bg-white/10 my-5"></div>
+            <ul class="space-y-2.5 text-xs text-zinc-300">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-violet-400 shrink-0 mt-0.5"></i><span>Pilih 1–2 fitur ringan (Welcome, Embed Custom, Auto-Role, atau Anti-Raid)</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-violet-400 shrink-0 mt-0.5"></i><span>1 File <code class="font-mono-code text-violet-200">main.py</code> siap jalan di Pterodactyl / hosting ringan</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-violet-400 shrink-0 mt-0.5"></i><span>Dipandu sampai bot online + bebas revisi teks/warna</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-violet-400 shrink-0 mt-0.5"></i><span>Bisa request tambah fitur lain kapan saja</span></li>
+            </ul>
+          </div>
+          <button type="button" data-select-tier="Basic (Rp15.000)" class="btn-luxury mt-6 w-full py-2.5 rounded-xl text-xs font-bold bg-white/[0.06] hover:bg-violet-600 text-white border border-violet-400/25">
+            Pilih Paket Basic
+          </button>
+        </div>
+
+        <!-- Store / Standard Tier (Featured Violet) -->
+        <div class="obsidian-card rounded-2xl p-6 flex flex-col justify-between border-violet-400/50 shadow-xl shadow-violet-950/50 relative">
+          <div class="sheen-line absolute top-0 left-0 right-0 h-[2px]"></div>
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold tracking-widest text-violet-300 uppercase">Store Starter</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-violet-600/30 text-violet-200 border border-violet-400/40">Paling Laris</span>
+            </div>
+            <div class="text-3xl font-black text-white">Rp30.000</div>
+            <div class="text-xs text-zinc-400 mt-1">Paket siap jualan key / jasa langsung di Discord</div>
+            <div class="h-px bg-white/10 my-5"></div>
+            <ul class="space-y-2.5 text-xs text-zinc-200">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-violet-400 shrink-0 mt-0.5"></i><span>Bot Key Store + Auto-SQLite (tanpa ribet MySQL)</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-violet-400 shrink-0 mt-0.5"></i><span>Embed Pricelist + Banner Custom &amp; Tombol Beli Key</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-violet-400 shrink-0 mt-0.5"></i><span>Claim Ticket Auto-QRIS + Modal Approve Key &amp; Role Buyer</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-violet-400 shrink-0 mt-0.5"></i><span>Anti-Raid Bawaan (Timeout Spam 1 Jam + /lockdown)</span></li>
+            </ul>
+          </div>
+          <button type="button" data-select-tier="Store Starter (Rp30.000)" class="btn-luxury mt-6 w-full py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600 to-purple-700 hover:from-violet-500 hover:to-purple-600 text-white border border-violet-400/40 shadow-lg shadow-violet-950/60">
+            Pilih Store Starter
+          </button>
+        </div>
+
+        <!-- Custom / AI Plus (Obsidian Gold) -->
+        <div class="obsidian-card gold-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold tracking-widest text-amber-300 uppercase">Custom / AI Plus</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-200 border border-amber-400/35">Bebas Request</span>
+            </div>
+            <div class="text-3xl font-black text-white">Rp50k – 75k</div>
+            <div class="text-xs text-zinc-400 mt-1">Full custom fitur sesuai request &amp; bisa nego budget</div>
+            <div class="h-px bg-amber-500/20 my-5"></div>
+            <ul class="space-y-2.5 text-xs text-zinc-200">
+              <li class="flex items-start gap-2"><i data-lucide="crown" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i><span>AI Assistant 24/7 (baca teks, foto &amp; video) + Auto-Responder Pintar</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="crown" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i><span>Join-to-Create Temp Voice, Confess Anonim, Economy &amp; Leveling XP</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="crown" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i><span>Auto-Notif TikTok/YouTube, Booster Custom Role, Flash Drop &amp; Gacha</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="crown" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i><span>Multi-Seller Auto-QRIS, Form Modal Admin, Sticky Message &amp; Audit Log</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="crown" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i><span>Bebas gabung &amp; request fitur unik apa aja sesuai konsep server kamu</span></li>
+            </ul>
+          </div>
+          <button type="button" data-select-tier="Custom / AI Plus (Rp50k - 75k)" class="btn-luxury mt-6 w-full py-2.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40">
+            Request Custom Bot
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-10 pt-8 border-t border-violet-500/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-violet-400"></span>
+        <span class="font-bold tracking-widest text-zinc-200">ECTASY STUDIO</span>
+        <span>•</span>
+        <span>Discord Bot &amp; Automation Craft</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" data-nav="home" class="hover:text-violet-300 transition-colors">Atas</button>
+        <span>•</span>
+        <button type="button" data-nav="embeds" class="hover:text-violet-300 transition-colors">Simulator</button>
+        <span>•</span>
+        <button type="button" id="open-order-footer" class="text-violet-300 hover:text-violet-200 font-semibold transition-colors">Buat Format Order</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div id="project-modal" class="modal-shell fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="modal-panel w-full max-w-xl obsidian-card rounded-2xl p-6 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" id="close-project-modal" aria-label="Tutup modal" class="absolute top-4 right-4 p-2 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="project-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDER BRIEF MODAL ==================== -->
+  <div id="order-modal" class="modal-shell fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="modal-panel w-full max-w-lg obsidian-card rounded-2xl p-6 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" id="close-order-modal" aria-label="Tutup form order" class="absolute top-4 right-4 p-2 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="text-[10px] font-bold tracking-[0.22em] text-violet-400 uppercase">Quick Order Builder</div>
+      <h3 class="text-xl font-black text-white mt-1">Buat Format Order Jasa</h3>
+      <p class="text-xs text-zinc-400 mt-1">Isi singkat kebutuhan bot kamu, lalu salin format rapi untuk dikirim lewat Discord / WA.</p>
+
+      <form id="order-form" class="mt-5 space-y-3.5">
+        <div>
+          <label for="ord-tier" class="block text-[11px] font-semibold text-zinc-300 mb-1">Paket / Budget</label>
+          <select id="ord-tier" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0a12] border border-violet-500/25 text-xs text-white focus:outline-none focus:border-violet-400">
+            <option value="Basic (Rp15.000)">Basic (Rp15.000)</option>
+            <option value="Store Starter (Rp30.000)">Store Starter (Rp30.000)</option>
+            <option value="Custom / AI Plus (Rp50k - 75k)">Custom / AI Plus (Rp50k - 75k)</option>
+            <option value="Custom Budget (Nego)">Custom Budget (Nego)</option>
+          </select>
+        </div>
+        <div>
+          <label for="ord-server" class="block text-[11px] font-semibold text-zinc-300 mb-1">Nama Server / Brand</label>
+          <input id="ord-server" type="text" placeholder="Contoh: VVIP Key Store / Server Komunitas" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0a12] border border-violet-500/25 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-400" />
+        </div>
+        <div>
+          <label for="ord-notes" class="block text-[11px] font-semibold text-zinc-300 mb-1">Fitur yang Diinginkan</label>
+          <textarea id="ord-notes" rows="3" placeholder="Contoh: Bot key ticket + QRIS, Anti-Raid, atau AI support baca screenshot error..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0a12] border border-violet-500/25 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-400"></textarea>
+        </div>
+
+        <div class="p-3 rounded-xl bg-black/50 border border-white/10">
+          <div class="text-[10px] font-bold text-violet-300 uppercase tracking-wider mb-1.5">Preview Format Pesan</div>
+          <pre id="ord-preview" class="font-mono-code text-[11px] text-zinc-300 whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+
+        <button type="submit" class="btn-luxury w-full py-3 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600 to-purple-700 hover:from-violet-500 hover:to-purple-600 text-white border border-violet-400/40 flex items-center justify-center gap-2">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>Salin Format Order</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING BACK TO TOP -->
+  <button type="button" id="back-to-top" aria-label="Kembali ke atas" class="fixed bottom-5 left-5 z-40 w-10 h-10 rounded-full bg-[#141122]/90 hover:bg-violet-600 text-violet-200 hover:text-white border border-violet-400/35 shadow-xl shadow-violet-950/60 flex items-center justify-center backdrop-blur-md">
+    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+  </button>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-[#141122] border border-violet-400/40 text-xs font-semibold text-white shadow-2xl shadow-violet-950/70 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-text">Berhasil disalin!</span>
+  </div>
+
+  <script>
+    // ==================== DATA PORTOFOLIO ====================
+    const PROJECTS = [
+      {
+        id: '7heavenly-studio',
+        title: '7Heavenly Studio Bot',
+        category: 'store',
+        badge: 'FLAGSHIP',
+        accent: 'violet',
+        stack: ['Python', 'discord.py', 'MySQL', 'Pillow + NumPy', 'LuaProtect API'],
+        simTab: 'store',
+        summary: 'Sistem Key Store otomatis dengan engine visual 3D Carbon-Weave anti-delay, multi-seller Auto-QRIS, 1-Klik Approve Auto-Key, dan Owner Theme Switcher.',
+        features: [
+          'Live Store Card GIF 3D Carbon-Weave + Visual Package Picker instan (<50ms)',
+          'Auto-QRIS per Staff Seller saat Claim Ticket + pengingat bukti transfer',
+          '1-Klik Approve → Auto-generate key via LuaProtect REST API + Kartu Lisensi Obsidian-Gold',
+          'Verified Testimonial Card PNG + Ticket Close Summary Countdown',
+          'Owner Control Panel, 1-Klik Theme Switcher, Waitlist DM, Voucher, Loyalty Tier & /resethwid'
+        ]
+      },
+      {
+        id: 'ectasy-ai',
+        title: 'Ectasy AI Support Suite',
+        category: 'ai',
+        badge: 'AI MULTIMODAL',
+        accent: 'violet',
+        stack: ['Python', 'Gemini 3.5 Flash', 'Auto-SQLite', 'aiohttp'],
+        simTab: 'ai',
+        summary: 'Bot AI bergaya bahasa tongkrongan yang menjawab semua chat, membaca screenshot & video error Roblox, serta mengelola event hype server.',
+        features: [
+          'Gaya bahasa tongkrongan santai + patuh knowledge.txt untuk fakta script resmi',
+          'Screenshot Error Doctor & Video Bug Reader (baca foto & rekaman layar 5-15 detik)',
+          'Interactive Step-by-Step Wizard, Self-Healing Feedback (👍/👎) & Anti-Pikun Memory',
+          'Auto-Learn via React 🧠, Ticket First-Aid + Ringkasan 3 Baris & Whisper Draft Staff',
+          'Hype Engine: Flash Drop Anti-Bot, Timed Role Auto-Expire, Lucky Wheel Gacha & Ping Selector'
+        ]
+      },
+      {
+        id: 'executor-hub',
+        title: '7Heavenly Executor Center',
+        category: 'utility',
+        badge: 'NODE.JS V14',
+        accent: 'violet',
+        stack: ['Node.js', 'discord.js v14', 'Atomic JSON Store'],
+        simTab: 'executor',
+        summary: 'Bot katalog download executor dengan Form Pop-up Modal admin, auto-refresh dropdown, proteksi emoji, dan desain embed Obsidian-Violet.',
+        features: [
+          'Command /addexecutor langsung buka Form Pop-up Modal (tanpa opsi command ribet)',
+          'Detail & link download tampil privat (ephemeral) agar channel tetap bersih',
+          'Atomic JSON database dengan auto-backup .bak & auto-recovery jika file rusak',
+          'Proteksi anti-crash Unknown Emoji & race-proof interaction handling'
+        ]
+      },
+      {
+        id: 'starter-vvip',
+        title: 'Starter Key Store + Anti-Raid',
+        category: 'store',
+        badge: 'STARTER TIER',
+        accent: 'gold',
+        stack: ['Python', 'discord.py', 'Auto-SQLite'],
+        simTab: 'collector',
+        summary: 'Bot toko key ringan 1-file untuk budget hemat (Rp30k) di Pterodactyl, lengkap dengan banner pricelist custom dan sistem Anti-Raid bawaan.',
+        features: [
+          '1 file main.py + Auto-SQLite tanpa perlu setting MySQL eksternal',
+          'Embed pricelist custom warna & banner + tombol Beli Key & dropdown paket',
+          'Claim Ticket Auto-QRIS + Modal Approve Key Manual + Auto Role Buyer',
+          'Anti-Raid In-Memory: Join Flood auto-kick, Spam Timeout 1 Jam, Anti-Invite & /lockdown'
+        ]
+      }
+    ];
+
+    // ==================== STATE ====================
+    let activeFilter = 'all';
+    let activeEmbedTab = 'store';
+    let simState = {
+      storeOpen: true,
+      selectedPkg: 'lifetime',
+      aiStep: 0,
+      aiShowAlt: false,
+      aiWizardOpen: false,
+      selectedExec: 'delta',
+      collectorMode: 'gold'
+    };
+
+    const PACKAGES_SIM = {
+      weekly:   { name: '1 Minggu', price: 'Rp1.000',  days: '7 hari aktif',   badge: 'STARTER',    note: 'Cocok buat coba-coba script full fitur' },
+      monthly:  { name: '1 Bulan',  price: 'Rp2.500',  days: '30 hari aktif',  badge: 'POPULAR',    note: 'Pilihan pas buat pemakaian rutin' },
+      four:     { name: '4 Bulan',  price: 'Rp5.000',  days: '120 hari aktif', badge: 'BEST VALUE', note: 'Hemat 50% dibanding bulanan' },
+      lifetime: { name: 'Lifetime', price: 'Rp25.000', days: 'Aktif Permanen', badge: 'COLLECTOR',  note: 'Bayar sekali, dapat Kartu Kolektor Obsidian-Gold' }
+    };
+
+    const EXECS_SIM = {
+      delta:  { name: 'Delta Executor Android', status: '🟢 Aktif & Siap Pakai', desc: 'Stabil untuk Android terbaru, mendukung loadstring & HttpGet penuh tanpa lag.', updated: '2 jam lalu' },
+      codex:  { name: 'Codex Mobile', status: '🟢 Aktif & Siap Pakai', desc: 'UI bersih dan cepat untuk perangkat menengah, mendukung script visual DZ Delux.', updated: '5 jam lalu' },
+      arceus: { name: 'Arceus X Neo', status: '🟢 Aktif & Siap Pakai', desc: 'Alternatif populer dengan kompatibilitas luas untuk game Roblox terkini.', updated: '1 hari lalu' }
+    };
+
+    const AI_STEPS = [
+      'Pastikan kamu sudah pakai **Delta Executor versi terbaru** dari tombol Download di bawah.',
+      'Tutup aplikasi berat di background HP lalu buka ulang Roblox dan masuk ke game.',
+      'Tempel ulang loadstring resmi tanpa spasi tambahan di awal/akhir, lalu klik **Execute**.'
+    ];
+
+    // ==================== TOAST & CLIPBOARD ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Format order berhasil disalin!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Format order berhasil disalin!'); }
+      catch { showToast('Gagal menyalin otomatis, blok teks di atas.'); }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== CLICK RIPPLE EFFECT ====================
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-luxury');
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const dot = document.createElement('span');
+      dot.className = 'ripple-dot';
+      const size = Math.max(rect.width, rect.height);
+      dot.style.width = dot.style.height = size + 'px';
+      dot.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      dot.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      btn.appendChild(dot);
+      setTimeout(() => dot.remove(), 580);
+    });
+
+    // ==================== SMOOTH NAVIGATION ====================
+    function navigateTo(sectionKey) {
+      const map = { home: 'sec-home', portfolio: 'sec-portfolio', embeds: 'sec-embeds', features: 'sec-features', pricing: 'sec-pricing' };
+      const target = document.getElementById(map[sectionKey]);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      document.querySelectorAll('.nav-pill').forEach((b) => {
+        const active = b.dataset.nav === sectionKey;
+        b.className = active
+          ? 'nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-white bg-violet-600/80 shadow-md shadow-violet-900/40'
+          : 'nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-zinc-400 hover:text-white';
+      });
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    document.querySelectorAll('[data-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+    });
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // ==================== RENDER PORTFOLIO GRID ====================
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolio-grid');
+      const items = activeFilter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === activeFilter);
+      grid.innerHTML = items.map((p, idx) => `
+        <article style="--i:${idx}" class="obsidian-card ${p.accent === 'gold' ? 'gold-card' : ''} rounded-2xl p-6 flex flex-col justify-between stagger-item">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-widest ${p.accent === 'gold' ? 'bg-amber-500/15 text-amber-200 border border-amber-400/35' : 'bg-violet-500/15 text-violet-200 border border-violet-400/35'}">${p.badge}</span>
+              <span class="text-[11px] font-mono-code text-zinc-400">${p.stack[0]} • ${p.stack[1]}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white">${p.title}</h3>
+            <p class="text-xs sm:text-sm text-zinc-300/85 mt-2 leading-relaxed">${p.summary}</p>
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              ${p.stack.map((s) => `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-white/[0.04] text-zinc-300 border border-white/10">${s}</span>`).join('')}
+            </div>
+          </div>
+          <div class="flex items-center gap-2 mt-6 pt-4 border-t border-white/10">
+            <button type="button" data-open-project="${p.id}" class="btn-luxury flex-1 py-2 rounded-xl text-xs font-bold bg-violet-600/25 hover:bg-violet-600 text-violet-100 hover:text-white border border-violet-400/35">
+              Detail Fitur
+            </button>
+            <button type="button" data-jump-sim="${p.simTab}" class="btn-luxury px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/[0.04] hover:bg-white/[0.1] text-zinc-200 border border-white/10 flex items-center gap-1.5">
+              <i data-lucide="eye" class="w-3.5 h-3.5 text-violet-300"></i>
+              <span>Embed</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          const on = b.dataset.filter === activeFilter;
+          b.className = on
+            ? 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white transition-all'
+            : 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all';
+        });
+        renderPortfolio();
+    renderCustomFeatures();
+      });
+    });
+
+    // Delegate clicks on portfolio cards
+    document.getElementById('portfolio-grid').addEventListener('click', (e) => {
+      const openBtn = e.target.closest('[data-open-project]');
+      if (openBtn) {
+        const proj = PROJECTS.find((p) => p.id === openBtn.dataset.openProject);
+        if (proj) openProjectModal(proj);
+        return;
+      }
+      const simBtn = e.target.closest('[data-jump-sim]');
+      if (simBtn) {
+        switchEmbedTab(simBtn.dataset.jumpSim);
+        navigateTo('embeds');
+      }
+    });
+
+    function openProjectModal(proj) {
+      const body = document.getElementById('project-modal-body');
+      body.innerHTML = `
+        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-widest bg-violet-500/20 text-violet-200 border border-violet-400/35">${proj.badge}</span>
+        <h3 class="text-2xl font-black text-white mt-3">${proj.title}</h3>
+        <p class="text-xs sm:text-sm text-zinc-300 mt-2 leading-relaxed">${proj.summary}</p>
+        <div class="h-px bg-white/10 my-4"></div>
+        <div class="text-[11px] font-bold tracking-wider text-violet-300 uppercase mb-2.5">Fitur Utama yang Dibangun</div>
+        <ul class="space-y-2 text-xs text-zinc-200">
+          ${proj.features.map((f) => `<li class="flex items-start gap-2"><span class="text-violet-400 mt-0.5">✦</span><span>${f}</span></li>`).join('')}
+        </ul>
+        <div class="flex flex-wrap gap-2 mt-6">
+          <button type="button" id="modal-go-sim" class="btn-luxury flex-1 py-2.5 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white">Lihat Live Embed</button>
+          <button type="button" id="modal-go-order" class="btn-luxury flex-1 py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 text-white border border-white/15">Order Sistem Serupa</button>
+        </div>
+      `;
+      document.getElementById('project-modal').classList.add('open');
+      document.getElementById('modal-go-sim').addEventListener('click', () => {
+        document.getElementById('project-modal').classList.remove('open');
+        switchEmbedTab(proj.simTab);
+        navigateTo('embeds');
+      });
+      document.getElementById('modal-go-order').addEventListener('click', () => {
+        document.getElementById('project-modal').classList.remove('open');
+        openOrderModal('Custom / AI Plus (Rp50k - 75k)', `Mau bikin bot mirip ${proj.title}`);
+      });
+    }
+
+    document.getElementById('close-project-modal').addEventListener('click', () => {
+      document.getElementById('project-modal').classList.remove('open');
+    });
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') document.getElementById('project-modal').classList.remove('open');
+    });
+
+    // ==================== LIVE DISCORD EMBED SIMULATOR ====================
+    function switchEmbedTab(tabKey) {
+      activeEmbedTab = tabKey;
+      document.querySelectorAll('.embed-tab-btn').forEach((b) => {
+        const on = b.dataset.embedTab === tabKey;
+        b.className = on
+          ? 'embed-tab-btn btn-luxury px-4 py-2 rounded-xl text-xs font-bold bg-violet-600 text-white border border-violet-400/40 shadow-lg shadow-violet-950/50 flex items-center gap-1.5'
+          : 'embed-tab-btn btn-luxury px-4 py-2 rounded-xl text-xs font-bold bg-white/[0.04] text-zinc-300 border border-white/10 hover:border-violet-400/40 flex items-center gap-1.5';
+      });
+      renderSimulator(true);
+    }
+
+    document.querySelectorAll('.embed-tab-btn').forEach((b) => {
+      b.addEventListener('click', () => switchEmbedTab(b.dataset.embedTab));
+    });
+
+    function botHeaderHtml(name) {
+      return `
+        <div class="flex items-center gap-2.5 mb-2">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-violet-600 to-black border border-violet-400/50 flex items-center justify-center font-black text-xs text-white shrink-0">7H</div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-sm font-bold text-white">${name}</span>
+            <span class="px-1.5 py-0.5 rounded bg-[#5865f2] text-[10px] font-bold text-white leading-none">APP</span>
+            <span class="text-[11px] text-zinc-400">Hari ini pukul 20:42</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSimulator(animate = false) {
+      const swapCls = animate ? 'embed-swap' : '';
+      const area = document.getElementById('sim-chat-area');
+      const chName = document.getElementById('sim-channel-name');
+      const chTopic = document.getElementById('sim-channel-topic');
+
+      if (activeEmbedTab === 'store') {
+        chName.textContent = 'key-store';
+        chTopic.textContent = '7Heavenly Dynamic Live Store • Obsidian-Violet';
+        const pkg = PACKAGES_SIM[simState.selectedPkg];
+        area.innerHTML = `
+          <div class="${swapCls} max-w-2xl">
+            ${botHeaderHtml('7Heavenly')}
+            <div class="pl-0 sm:pl-11 space-y-2.5">
+              <div class="discord-embed p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] font-bold tracking-widest text-violet-300 uppercase">7Heavenly Key Store</div>
+                    <div class="text-xs text-zinc-200 mt-1">
+                      ${simState.storeOpen
+                        ? '🟢 <strong>STORE OPEN</strong> — Pilih paket di dropdown bawah untuk preview &amp; buka ticket.'
+                        : '🔴 <strong>STORE CLOSED</strong> — Seller sedang OFF. Klik Gabung Waitlist biar dapat DM otomatis.'}
+                    </div>
+                  </div>
+                  <button type="button" id="sim-toggle-store" class="discord-btn px-2.5 py-1 rounded-md text-[11px] font-bold ${simState.storeOpen ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'} shrink-0">
+                    ${simState.storeOpen ? 'Toggle CLOSED' : 'Toggle OPEN'}
+                  </button>
+                </div>
+
+                <!-- Mini Simulated 3D Carbon Card -->
+                <div class="rounded-xl p-4 bg-[#0b0a14] border border-violet-400/35 relative overflow-hidden">
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="text-sm font-black tracking-wide text-white">PREVIEW: ${pkg.name.toUpperCase()}</div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-600/35 text-violet-200 border border-violet-400/40">${pkg.badge}</span>
+                  </div>
+                  <div class="grid sm:grid-cols-2 gap-3">
+                    <div class="p-3 rounded-lg bg-violet-950/35 border border-violet-500/30">
+                      <div class="text-[10px] font-bold text-violet-300">HARGA RESMI</div>
+                      <div class="text-2xl font-black text-white mt-0.5">${pkg.price}</div>
+                      <div class="text-[11px] text-zinc-400">${pkg.days}</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-white/[0.03] border border-white/10">
+                      <div class="text-[10px] font-bold text-violet-300">BENEFIT</div>
+                      <div class="text-xs text-zinc-200 mt-1 leading-relaxed">${pkg.note}</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-[11px] text-zinc-400">7Heavenly • Obsidian Violet Theme • Instant Pre-Rendered Engine</div>
+              </div>
+
+              <!-- Simulated Discord Dropdown & Buttons -->
+              <div class="space-y-2 max-w-md">
+                <select id="sim-pkg-select" class="w-full px-3 py-2 rounded-md bg-[#1e1f22] border border-black/40 text-xs text-zinc-100 focus:outline-none focus:border-violet-400">
+                  <option value="weekly" ${simState.selectedPkg === 'weekly' ? 'selected' : ''}>1 Minggu — Rp1.000 (STARTER)</option>
+                  <option value="monthly" ${simState.selectedPkg === 'monthly' ? 'selected' : ''}>1 Bulan — Rp2.500 (POPULAR)</option>
+                  <option value="four" ${simState.selectedPkg === 'four' ? 'selected' : ''}>4 Bulan — Rp5.000 (BEST VALUE)</option>
+                  <option value="lifetime" ${simState.selectedPkg === 'lifetime' ? 'selected' : ''}>Lifetime — Rp25.000 (COLLECTOR)</option>
+                </select>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="sim-buy-btn" class="discord-btn px-3.5 py-1.5 rounded text-xs font-semibold ${simState.storeOpen ? 'bg-[#248046] hover:bg-[#1a6334] text-white' : 'bg-[#4e5058] text-zinc-300'}">
+                    ${simState.storeOpen ? `🎫 Buat Ticket — ${pkg.name}` : '🔔 Gabung Waitlist (DM Otomatis)'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('sim-toggle-store').addEventListener('click', () => {
+          simState.storeOpen = !simState.storeOpen;
+          renderSimulator(false);
+        });
+        document.getElementById('sim-pkg-select').addEventListener('change', (e) => {
+          simState.selectedPkg = e.target.value;
+          renderSimulator(false);
+        });
+        document.getElementById('sim-buy-btn').addEventListener('click', () => {
+          showToast(simState.storeOpen ? `Simulasi: Ticket ${pkg.name} berhasil dibuka!` : 'Simulasi: Kamu masuk Waitlist DM otomatis!');
+        });
+      }
+
+      else if (activeEmbedTab === 'ai') {
+        chName.textContent = 'tanya-ectasy-ai';
+        chTopic.textContent = 'Ketik awalan titik (.) buat ngobrol atau kirim foto error';
+        area.innerHTML = `
+          <div class="${swapCls} max-w-2xl space-y-4">
+            <div class="flex items-start gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-zinc-700 flex items-center justify-center text-xs font-bold text-white shrink-0">R</div>
+              <div class="text-xs text-zinc-200">
+                <div class="font-bold text-zinc-100">RakaPratama <span class="text-[10px] font-normal text-zinc-400 ml-1">20:41</span></div>
+                <div class="mt-0.5 text-zinc-300">.bg kok pas execute dz delux di delta malah force close ya?</div>
+              </div>
+            </div>
+
+            <div>
+              ${botHeaderHtml('Ectasy AI')}
+              <div class="pl-0 sm:pl-11 space-y-2.5">
+                <div class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+                  Santuy bro, itu biasanya Delta lu masih versi lama atau RAM HP lagi penuh pas <em>inject</em>. Coba update dulu ke Delta versi terbaru, tutup aplikasi lain di background, terus rejoin game-nya ya!
+                </div>
+                ${simState.aiShowAlt ? `
+                  <div class="discord-embed p-3 text-xs text-zinc-200">
+                    <div class="font-bold text-violet-300 mb-1">🔄 Solusi Alternatif Ke-2</div>
+                    Kalau masih <em>force close</em> juga, coba matiin fitur <strong>Shader Grafis</strong> dulu pas awal execute, baru nyalain setelah map ke-load 100%.
+                  </div>
+                ` : ''}
+                ${simState.aiWizardOpen ? `
+                  <div class="discord-embed p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-violet-300">📋 Panduan Step ${simState.aiStep + 1} / ${AI_STEPS.length}</span>
+                      <span class="text-[10px] text-zinc-400">Ectasy Step-by-Step Wizard</span>
+                    </div>
+                    <div class="text-xs text-zinc-100 leading-relaxed">${AI_STEPS[simState.aiStep].replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>
+                    <div class="flex gap-2 pt-1">
+                      <button type="button" id="sim-wiz-next" class="discord-btn px-3 py-1 rounded text-[11px] font-semibold bg-[#248046] hover:bg-[#1a6334] text-white">
+                        ${simState.aiStep < AI_STEPS.length - 1 ? `Sudah, Lanjut Step ${simState.aiStep + 2} ➔` : '✅ Selesai!'}
+                      </button>
+                      <button type="button" id="sim-wiz-close" class="discord-btn px-3 py-1 rounded text-[11px] font-semibold bg-[#4e5058] text-zinc-200">Tutup</button>
+                    </div>
+                  </div>
+                ` : ''}
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="sim-ai-good" class="discord-btn px-3 py-1.5 rounded text-xs font-semibold bg-[#4e5058] hover:bg-[#6d6f78] text-white">👍 Membantu</button>
+                  <button type="button" id="sim-ai-bad" class="discord-btn px-3 py-1.5 rounded text-xs font-semibold bg-[#4e5058] hover:bg-[#6d6f78] text-white">👎 Belum Beres</button>
+                  <button type="button" id="sim-ai-wiz" class="discord-btn px-3 py-1.5 rounded text-xs font-semibold bg-[#5865f2] hover:bg-[#4752c4] text-white">📋 Mode Step-by-Step</button>
+                  <button type="button" id="sim-ai-dl" class="discord-btn px-3 py-1.5 rounded text-xs font-semibold bg-[#4e5058] hover:bg-[#6d6f78] text-white">⬇️ Download Executor</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('sim-ai-good').addEventListener('click', () => showToast('Ectasy AI: Mantap bro, syukur udah beres! 🔥'));
+        document.getElementById('sim-ai-bad').addEventListener('click', () => { simState.aiShowAlt = !simState.aiShowAlt; renderSimulator(false); });
+        document.getElementById('sim-ai-wiz').addEventListener('click', () => { simState.aiWizardOpen = true; simState.aiStep = 0; renderSimulator(false); });
+        document.getElementById('sim-ai-dl').addEventListener('click', () => showToast('Smart Action Button: Membuka link resmi Delta Executor'));
+        const nextBtn = document.getElementById('sim-wiz-next');
+        if (nextBtn) nextBtn.addEventListener('click', () => {
+          if (simState.aiStep < AI_STEPS.length - 1) { simState.aiStep += 1; renderSimulator(false); }
+          else { simState.aiWizardOpen = false; showToast('Semua langkah selesai!'); renderSimulator(false); }
+        });
+        const closeBtn = document.getElementById('sim-wiz-close');
+        if (closeBtn) closeBtn.addEventListener('click', () => { simState.aiWizardOpen = false; renderSimulator(false); });
+      }
+
+      else if (activeEmbedTab === 'executor') {
+        chName.textContent = 'download-executor';
+        chTopic.textContent = '7Heavenly • Official Executor Center';
+        const ex = EXECS_SIM[simState.selectedExec];
+        area.innerHTML = `
+          <div class="${swapCls} max-w-2xl">
+            ${botHeaderHtml('7Heavenly Executor')}
+            <div class="pl-0 sm:pl-11 space-y-2.5">
+              <div class="discord-embed p-4 space-y-2.5">
+                <div class="text-[10px] font-bold tracking-[0.2em] text-violet-300 uppercase">7HEAVENLY • VERIFIED EXECUTOR</div>
+                <div class="text-base font-black text-white">✦  ${ex.name}</div>
+                <div class="text-xs text-zinc-500 font-mono-code">──────────────────────────</div>
+                <div class="text-xs text-zinc-200 leading-relaxed">${ex.desc}</div>
+                <div class="text-xs text-zinc-500 font-mono-code">──────────────────────────</div>
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                  <div>
+                    <div class="text-[11px] font-bold text-zinc-400">Status</div>
+                    <div class="text-xs font-semibold text-white mt-0.5">${ex.status}</div>
+                  </div>
+                  <div>
+                    <div class="text-[11px] font-bold text-zinc-400">Terakhir Update</div>
+                    <div class="text-xs text-zinc-200 mt-0.5">${ex.updated}</div>
+                  </div>
+                </div>
+                <div class="text-[11px] text-zinc-400 pt-1">7Heavenly • Detail tampil privat hanya untuk kamu</div>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2 max-w-md">
+                <select id="sim-exec-select" class="flex-1 px-3 py-2 rounded-md bg-[#1e1f22] border border-black/40 text-xs text-zinc-100 focus:outline-none">
+                  <option value="delta" ${simState.selectedExec === 'delta' ? 'selected' : ''}>⚡ Delta Executor Android</option>
+                  <option value="codex" ${simState.selectedExec === 'codex' ? 'selected' : ''}>🟣 Codex Mobile</option>
+                  <option value="arceus" ${simState.selectedExec === 'arceus' ? 'selected' : ''}>🔥 Arceus X Neo</option>
+                </select>
+                <button type="button" id="sim-exec-dl" class="discord-btn px-3.5 py-2 rounded text-xs font-semibold bg-[#4e5058] hover:bg-[#6d6f78] text-white shrink-0">⬇️ Buka Link Download</button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('sim-exec-select').addEventListener('change', (e) => {
+          simState.selectedExec = e.target.value;
+          renderSimulator(false);
+        });
+        document.getElementById('sim-exec-dl').addEventListener('click', () => showToast(`Membuka halaman resmi ${ex.name}`));
+      }
+
+      else if (activeEmbedTab === 'collector') {
+        chName.textContent = 'key-rakapratama';
+        chTopic.textContent = '7Heavenly Luxury Checkout • Collector License';
+        const isGold = simState.collectorMode === 'gold';
+        area.innerHTML = `
+          <div class="${swapCls} max-w-2xl">
+            ${botHeaderHtml('7Heavenly')}
+            <div class="pl-0 sm:pl-11 space-y-2.5">
+              <div class="discord-embed ${isGold ? 'gold-border' : ''} p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-sm font-bold text-white">✨ Lisensi Resmi 7Heavenly Aktif! ${isGold ? '(Collector Edition)' : ''}</div>
+                  <button type="button" id="sim-col-toggle" class="discord-btn px-2.5 py-1 rounded text-[11px] font-bold ${isGold ? 'bg-violet-600/30 text-violet-200 border border-violet-400/40' : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'}">
+                    ${isGold ? 'Lihat Versi Violet' : 'Lihat Obsidian-Gold'}
+                  </button>
+                </div>
+                <div class="rounded-xl p-4 border ${isGold ? 'bg-gradient-to-br from-[#19140c] to-[#0a0907] border-amber-400/50' : 'bg-gradient-to-br from-[#161224] to-[#090810] border-violet-400/45'}">
+                  <div class="flex items-center justify-between mb-3">
+                    <div>
+                      <div class="text-xs font-black tracking-[0.18em] text-white">7HEAVENLY</div>
+                      <div class="text-[10px] font-bold tracking-wider ${isGold ? 'text-amber-300' : 'text-violet-300'}">${isGold ? 'COLLECTOR EDITION • LIFETIME' : 'OFFICIAL LICENSE • DZ DELUX'}</div>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isGold ? 'bg-amber-500/20 text-amber-200 border border-amber-400/40' : 'bg-violet-500/20 text-violet-200 border border-violet-400/40'}">${isGold ? 'OBSIDIAN-GOLD' : 'VERIFIED ACTIVE'}</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5 text-xs">
+                    <div class="p-2.5 rounded-lg bg-black/45 border border-white/10">
+                      <div class="text-[9px] font-bold ${isGold ? 'text-amber-300' : 'text-violet-300'}">PEMILIK LISENSI</div>
+                      <div class="font-bold text-white mt-0.5">DeluxVIP</div>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-black/45 border border-white/10">
+                      <div class="text-[9px] font-bold ${isGold ? 'text-amber-300' : 'text-violet-300'}">MASA AKTIF</div>
+                      <div class="font-bold text-white mt-0.5">${isGold ? 'Permanen (Lifetime)' : '120 Hari (4 Bulan)'}</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="p-2.5 rounded bg-[#1e1f22] font-mono-code text-xs text-emerald-300 border border-white/5">API-7H99-OBSIDIAN-VERIFIED</div>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('sim-col-toggle').addEventListener('click', () => {
+          simState.collectorMode = isGold ? 'violet' : 'gold';
+          renderSimulator(false);
+        });
+      }
+    }
+
+    // ==================== ORDER MODAL LOGIC ====================
+    function updateOrderPreview() {
+      const tier = document.getElementById('ord-tier').value;
+      const server = document.getElementById('ord-server').value.trim() || '[Nama Server / Brand]';
+      const notes = document.getElementById('ord-notes').value.trim() || '[Detail fitur yang diinginkan]';
+      document.getElementById('ord-preview').textContent =
+`Halo Ectasy Studio, mau order jasa bot Discord:
+• Paket / Budget: ${tier}
+• Nama Server: ${server}
+• Kebutuhan Fitur: ${notes}`;
+    }
+
+    function openOrderModal(tier = null, notes = null) {
+      if (tier) document.getElementById('ord-tier').value = tier;
+      if (notes) document.getElementById('ord-notes').value = notes;
+      updateOrderPreview();
+      document.getElementById('order-modal').classList.add('open');
+    }
+
+    document.getElementById('open-order-nav').addEventListener('click', () => openOrderModal());
+    document.getElementById('open-order-footer').addEventListener('click', () => openOrderModal());
+    document.querySelectorAll('[data-select-tier]').forEach((btn) => {
+      btn.addEventListener('click', () => openOrderModal(btn.dataset.selectTier));
+    });
+    document.getElementById('close-order-modal').addEventListener('click', () => {
+      document.getElementById('order-modal').classList.remove('open');
+    });
+    document.getElementById('order-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'order-modal') document.getElementById('order-modal').classList.remove('open');
+    });
+    ['ord-tier', 'ord-server', 'ord-notes'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateOrderPreview);
+    });
+    document.getElementById('order-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      copyTextSafe(document.getElementById('ord-preview').textContent);
+    });
+
+    // ==================== SUBTLE PARALLAX ON SASUKE HERO ====================
+    const tiltWrap = document.getElementById('sasuke-tilt-wrap');
+    if (tiltWrap && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      tiltWrap.addEventListener('mousemove', (e) => {
+        const r = tiltWrap.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
+        const y = ((e.clientY - r.top) / r.height - 0.5) * -8;
+        tiltWrap.style.transform = `perspective(900px) rotateX(${y}deg) rotateY(${x}deg)`;
+      });
+      tiltWrap.addEventListener('mouseleave', () => {
+        tiltWrap.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    // ==================== SILKY SCROLL PROGRESS, SCROLL-SPY & PROGRESSIVE REVEAL ====================
+    try {
+      const progBar = document.getElementById('scroll-progress');
+      const topBtn = document.getElementById('back-to-top');
+      const sectionIds = [
+        { key: 'home', id: 'sec-home' },
+        { key: 'portfolio', id: 'sec-portfolio' },
+        { key: 'embeds', id: 'sec-embeds' },
+        { key: 'features', id: 'sec-features' },
+        { key: 'pricing', id: 'sec-pricing' }
+      ];
+
+      let scrollTicking = false;
+      function onScrollFrame() {
+        scrollTicking = false;
+        const doc = document.documentElement;
+        const scrollTop = window.scrollY || doc.scrollTop || 0;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        if (progBar) progBar.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollTop / maxScroll))})`;
+        if (topBtn) {
+          if (scrollTop > 320) topBtn.classList.add('show');
+          else topBtn.classList.remove('show');
+        }
+
+        // Scroll-spy active nav pill
+        let currentKey = 'home';
+        const probeY = scrollTop + 140;
+        for (const s of sectionIds) {
+          const el = document.getElementById(s.id);
+          if (el && el.offsetTop <= probeY) currentKey = s.key;
+        }
+        document.querySelectorAll('.nav-pill').forEach((b) => {
+          const active = b.dataset.nav === currentKey;
+          b.className = active
+            ? 'nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-white bg-violet-600/80 shadow-md shadow-violet-900/40'
+            : 'nav-pill px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-zinc-400 hover:text-white';
+        });
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(onScrollFrame);
+        }
+      }, { passive: true });
+      onScrollFrame();
+
+      if (topBtn) {
+        topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
+
+      // Progressive reveal: only hides below-the-fold items if IntersectionObserver is supported, with guaranteed fallback
+      if ('IntersectionObserver' in window) {
+        document.documentElement.classList.add('sr-enabled');
+        const reveals = Array.from(document.querySelectorAll('.reveal-up'));
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add('is-inview');
+              obs.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.04, rootMargin: '0px 0px -24px 0px' });
+        reveals.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.95) el.classList.add('is-inview');
+          else obs.observe(el);
+        });
+        // Safety fallback: ensure nothing ever stays hidden
+        setTimeout(() => {
+          reveals.forEach((el) => {
+            if (el.getBoundingClientRect().top < window.innerHeight + 120) el.classList.add('is-inview');
+          });
+        }, 700);
+      }
+    } catch (e) {}
+
+    // ==================== AMBIENT PURPLE EMBER PARTICLES ====================
+    (function initEmbers() {
+      const c = document.getElementById('ember-canvas');
+      const ctx = c.getContext('2d');
+      let w = 0, h = 0;
+      const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+      resize();
+      window.addEventListener('resize', resize);
+
+      const dots = Array.from({ length: 28 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.6 + 0.6,
+        vy: -(Math.random() * 0.28 + 0.1),
+        vx: (Math.random() - 0.5) * 0.16,
+        a: Math.random() * 0.45 + 0.15
+      }));
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const d of dots) {
+          d.x += d.vx;
+          d.y += d.vy;
+          if (d.y < -10) { d.y = h + 10; d.x = Math.random() * w; }
+          if (d.x < -10) d.x = w + 10;
+          if (d.x > w + 10) d.x = -10;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(167, 139, 250, ${d.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+
+
+    // ==================== CUSTOM FEATURE PICKER ====================
+    const CUSTOM_FEATURES = [
+      { id: 'ticket-qris',   cat: 'store',     icon: 'ticket',        title: 'Ticket Buy & Support + QRIS',   desc: 'Buka ticket otomatis, kirim QRIS saat Claim, & tombol Approve cepat.' },
+      { id: 'catalog-form',  cat: 'store',     icon: 'layout-grid',   title: 'Katalog Produk & Form Modal',   desc: 'Dropdown katalog rapi + form pop-up admin untuk tambah/edit barang.' },
+      { id: 'testi-card',    cat: 'store',     icon: 'star',          title: 'Testimoni & Rating Bintang',    desc: 'Tombol rating 1–5 setelah transaksi otomatis posting rapi ke #testimoni.' },
+      { id: 'voucher-tier',  cat: 'store',     icon: 'percent',       title: 'Voucher Diskon & VIP Role',     desc: 'Kode promo /redeem otomatis potong harga + role buyer/VIP otomatis.' },
+      { id: 'temp-voice',    cat: 'community', icon: 'mic',           title: 'Join-to-Create Temp Voice',     desc: 'Masuk 1 VC khusus → otomatis bikin room pribadi (lock, rename, kick).' },
+      { id: 'confess-anon',  cat: 'community', icon: 'message-square',title: 'Confess / Menfess Anonim',      desc: 'Kirim curhat rahasia lewat pop-up modal (tetap ada log aman buat admin).' },
+      { id: 'welcome-ping',  cat: 'community', icon: 'user-plus',     title: 'Welcome, Auto-Role & Self-Ping',desc: 'Sambutan member baru estetik + panel tombol pilih role & notif server.' },
+      { id: 'economy-shop',  cat: 'community', icon: 'coins',         title: 'Economy, Daily Streak & Shop',  desc: 'Sistem koin server, klaim harian, transfer, & toko penukaran role.' },
+      { id: 'leveling-xp',   cat: 'community', icon: 'trophy',        title: 'Leveling, XP & Leaderboard',    desc: 'Rank keaktifan chat & VC + hadiah role otomatis saat naik level.' },
+      { id: 'drop-gacha',    cat: 'community', icon: 'zap',           title: 'Giveaway, Flash Drop & Gacha',  desc: 'Drop hadiah anti-bot, lucky spin gacha, & TempRole yang auto-cabut.' },
+      { id: 'booster-perks', cat: 'community', icon: 'crown',         title: 'Booster Perks & Custom Role',   desc: 'Ucapan khusus booster + hak bikin nama & warna role sendiri otomatis.' },
+      { id: 'ai-support',    cat: 'ai',        icon: 'bot',           title: 'AI Assistant & Auto-CS 24/7',   desc: 'Bot AI gaya santai yang jawab pertanyaan member & baca foto/video error.' },
+      { id: 'auto-reply',    cat: 'ai',        icon: 'corner-down-right', title: 'Auto-Responder Keyword',    desc: 'Otomatis balas kata kunci di chat (misal "qris", "cara order", "rules").' },
+      { id: 'social-notif',  cat: 'ai',        icon: 'bell-ring',     title: 'Auto-Notif TikTok / YouTube',   desc: 'Kirim pengumuman otomatis ke Discord begitu ada upload atau live baru.' },
+      { id: 'sticky-sched',  cat: 'ai',        icon: 'pin',           title: 'Sticky Message & Auto-Schedule',desc: 'Pesan info nempel di bawah chat + jadwal pengumuman otomatis harian.' },
+      { id: 'antiraid',      cat: 'security',  icon: 'shield-alert',  title: 'Verifikasi & Anti-Raid Shield', desc: 'Verifikasi anti-bot, blokir link invite/scam, auto-timeout, & /lockdown.' },
+      { id: 'stats-audit',   cat: 'security',  icon: 'activity',      title: 'Live Server Stats & Audit Log', desc: 'Counter member/status live di VC + log pesan dihapus/diedit otomatis.' },
+      { id: 'custom-idea',   cat: 'security',  icon: 'sparkles',      title: 'Request Fitur Bebas Lainnya',   desc: 'Punya ide bot unik di luar daftar? Bebas request & disesuaikan budget!' }
+    ];
+    const pickedFeatures = new Set();
+    let activeFeatCat = 'all';
+
+    function renderCustomFeatures() {
+      const grid = document.getElementById('custom-features-grid');
+      const badge = document.getElementById('picked-count-badge');
+      badge.textContent = `${pickedFeatures.size} fitur dipilih`;
+      const list = activeFeatCat === 'all' ? CUSTOM_FEATURES : CUSTOM_FEATURES.filter((f) => f.cat === activeFeatCat);
+      grid.innerHTML = list.map((f, idx) => {
+        const on = pickedFeatures.has(f.id);
+        return `
+          <button type="button" data-toggle-feat="${f.id}" style="--i:${idx % 9}" class="feat-card-btn stagger-item text-left p-4 rounded-2xl border ${on ? 'bg-violet-600/20 border-violet-400 shadow-lg shadow-violet-950/50' : 'bg-white/[0.025] border-white/10 hover:border-violet-400/40 hover:bg-white/[0.05]'}">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2">
+                <span data-feat-icon class="w-7 h-7 rounded-lg flex items-center justify-center transition-colors duration-200 ${on ? 'bg-violet-500 text-white' : 'bg-violet-500/15 text-violet-300'}">
+                  <i data-lucide="${f.icon}" class="w-3.5 h-3.5"></i>
+                </span>
+                <span class="text-xs font-bold text-white">${f.title}</span>
+              </div>
+              <span data-feat-check class="w-4 h-4 rounded-full border flex items-center justify-center text-[10px] transition-colors duration-200 ${on ? 'bg-violet-500 border-violet-300 text-white' : 'border-zinc-600 text-transparent'}">✓</span>
+            </div>
+            <p class="text-[11px] text-zinc-400 leading-relaxed pl-9">${f.desc}</p>
+          </button>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.querySelectorAll('.feat-cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFeatCat = btn.dataset.featCat;
+        document.querySelectorAll('.feat-cat-btn').forEach((b) => {
+          const on = b.dataset.featCat === activeFeatCat;
+          b.className = on
+            ? 'feat-cat-btn px-3 py-1 rounded-lg text-[11px] font-bold bg-violet-600 text-white transition-all'
+            : 'feat-cat-btn px-3 py-1 rounded-lg text-[11px] font-semibold bg-white/[0.04] text-zinc-400 hover:text-white transition-all';
+        });
+        renderCustomFeatures();
+      });
+    });
+
+    document.getElementById('custom-features-grid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-toggle-feat]');
+      if (!btn) return;
+      const fid = btn.dataset.toggleFeat;
+      const on = !pickedFeatures.has(fid);
+      if (on) pickedFeatures.add(fid);
+      else pickedFeatures.delete(fid);
+
+      // Update kelas tombol langsung di tempat (tanpa rebuild DOM -> 0 flicker & 0 getar!)
+      btn.className = `feat-card-btn text-left p-4 rounded-2xl border ${on ? 'bg-violet-600/20 border-violet-400 shadow-lg shadow-violet-950/50' : 'bg-white/[0.025] border-white/10 hover:border-violet-400/40 hover:bg-white/[0.05]'}`;
+      const iconBox = btn.querySelector('[data-feat-icon]');
+      const checkDot = btn.querySelector('[data-feat-check]');
+      if (iconBox) iconBox.className = `w-7 h-7 rounded-lg flex items-center justify-center transition-colors duration-200 ${on ? 'bg-violet-500 text-white' : 'bg-violet-500/15 text-violet-300'}`;
+      if (checkDot) checkDot.className = `w-4 h-4 rounded-full border flex items-center justify-center text-[10px] transition-colors duration-200 ${on ? 'bg-violet-500 border-violet-300 text-white' : 'border-zinc-600 text-transparent'}`;
+      document.getElementById('picked-count-badge').textContent = `${pickedFeatures.size} fitur dipilih`;
+    });
+
+    document.getElementById('apply-custom-req-btn').addEventListener('click', () => {
+      const selectedNames = CUSTOM_FEATURES.filter((f) => pickedFeatures.has(f.id)).map((f) => f.title);
+      const customTxt = document.getElementById('custom-req-input').value.trim();
+      const parts = [];
+      if (selectedNames.length) parts.push('Fitur dipilih: ' + selectedNames.join(', '));
+      if (customTxt) parts.push('Request tambahan: ' + customTxt);
+      const tierGuess = selectedNames.length >= 4 ? 'Custom / AI Plus (Rp50k - 75k)' : (selectedNames.length >= 2 ? 'Store Starter (Rp30.000)' : 'Basic (Rp15.000)');
+      openOrderModal(tierGuess, parts.join(' | ') || 'Mau diskusi fitur custom sesuai budget');
+    });
+
+    // ==================== INIT ====================
+    function bootApp() {
+      try { renderPortfolio(); } catch (e) {}
+      try { renderCustomFeatures(); } catch (e) {}
+      try { renderSimulator(false); } catch (e) {}
+      try { updateOrderPreview(); } catch (e) {}
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
